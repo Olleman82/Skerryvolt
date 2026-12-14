@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skerryvolt · AIOlle</title>
+<link rel="canonical" href="https://skerryvolt.aiolle.se/">
+<meta name="description" content="Hjälp K-7 att tända fyrarna i Skerryvolt. Utforska fyra banor i skärgården och växla perspektiv mitt i ett hopp.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#102440">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<link rel="license" href="Godot-licenses.txt">
+<style>
+*{box-sizing:border-box}
+body,html{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#102440;color:white;user-select:none;font:600 16px system-ui,Arial,sans-serif}
+#canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
+#screen,#rotate{position:fixed;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 34%,#164ca0,#0a2055 50%,#060b21);overflow:hidden}
+#screen{transition:opacity .29s ease-out}
+#screen::before{content:"";position:absolute;inset:-100px;z-index:-1;background:radial-gradient(1.7px 1.7px at 20% 27%,#fff8,transparent),radial-gradient(2.2px 2.2px at 65% 81%,#9adaff,transparent),radial-gradient(1.4px 1.4px at 93% 47%,#fff9,transparent);background-size:133px 141px,221px 133px,193px 137px;animation:drift 9s linear infinite alternate}
+@keyframes drift{to{transform:translate(24px,45px)}}
+#word{display:block;width:min(57vw,54vh,498px);filter:drop-shadow(0 13px 15px #00133a8a);margin:0 auto 2.4vh}
+#world{font-size:clamp(11px,2.1vh,18px);font-weight:850;letter-spacing:.28em;color:#e8f4ff;text-shadow:0 2px 4px #010621}
+#track{width:min(63vw,57vh,460px);height:14px;border:2px solid #fff9;border-radius:20px;position:relative;background:#09132c;box-shadow:0 4px 0 #071334;margin:7.6vh 0 2.5vh}
+#fill{position:relative;width:2%;height:100%;background:linear-gradient(#fff7a4 0,#ffd52b 34%,#ff9400 100%);border-radius:8px;transition:width .34s cubic-bezier(.15,.83,.3,1)}
+#pilot{width:clamp(29px,5.6vh,52px);height:auto;position:absolute;bottom:9px;right:0;transform-origin:center bottom;animation:bop .48s ease-in-out infinite alternate}
+@keyframes bop{from{transform:translate(50%,2px) rotate(5deg)}to{transform:translate(50%,-6px) rotate(-6deg)}}
+#message{font-size:clamp(12px,2.1vh,17px);letter-spacing:.02em;color:#f0f7ff;margin:0 5vw;max-width:620px}
+#tip{position:absolute;bottom:5vh;font-size:clamp(11px,1.98vh,16px);color:#abcef3;text-align:center}
+b{color:#ffda3c;font-weight:800}
+#rotate{display:none;z-index:5;gap:14px}
+#rotate img{width:30vw}
+#rotate h1{margin:0;font-size:clamp(18px,5vw,36px)}
+#rotate p{margin:0;color:#aed2fb}
+#retry{font:inherit;background:#008476;border:3px solid white;padding:.56em 2em;border-radius:10em;color:white;cursor:pointer;margin-top:1em}
+#intro{color:#f5fbff;width:min(93vw,600px);max-height:94dvh;padding:0;background:#0b2145;border:1px solid #6bdded;border-radius:24px;box-shadow:0 10px 0 #03102b,0 30px 80px #020e28aa;touch-action:pan-y;overscroll-behavior:contain}
+#intro::backdrop{background:radial-gradient(ellipse at 50% 20%,#105294,#081940 68%,#040c23)}
+#intro header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 6%;background:linear-gradient(112deg,#123976,#0a2b58);border-bottom:1px solid #71bed34a}
+#intro header img{width:min(62%,254px)}
+#intro button{font:inherit;cursor:pointer;min-height:44px}
+#intro button:focus-visible{outline:3px solid white;outline-offset:4px}
+#lang{border:1px solid #6eaacf;border-radius:50px;background:#10264e;color:#b9edff;padding:0 16px;font-size:14px!important}
+#note{padding:5% 6% 6%;font-size:clamp(16px,2.4vh,19px);font-weight:450;line-height:1.55}
+#note p{margin:0 0 1em}
+#note h1{margin:0 0 .45em;font-size:1.55em;line-height:1.2;font-weight:850;letter-spacing:-.03em}
+#note footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:1.35em}
+#note strong{color:#77f2de;font-size:.95em}
+#continue{border:none;border-radius:50px;padding:.6em 1.45em;background:#ffda46;color:#0b2145;box-shadow:0 4px 0 #d58010;font-weight:800!important}
+#continue:hover{background:#ffea87}
+#continue:active{transform:translateY(3px);box-shadow:none}
+@media (max-height:530px){
+  #intro{width:min(94vw,750px);border-radius:16px}
+  #intro header{padding:6px 4%}
+  #intro header img{width:152px}
+  #note{padding:12px 4% 16px;font-size:15px;line-height:1.35}
+  #note h1{font-size:1.35em}
+  #note p{margin-bottom:8px}
+  #note footer{margin-top:10px}
+}
+@media (orientation:portrait){#rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<dialog id="intro" lang="sv" aria-labelledby="heading">
+<header><img src="title.png" alt="Skerryvolt"><button id="lang" lang="en">English</button></header>
+<div id="note">
+<h1 id="heading">Varför byggde jag det här spelet?</h1>
+<p id="purpose">Jag ville se hur långt jag kunde komma med Astra och visa vad som går att göra. Jag har aldrig velat uppmuntra någon att kopiera andras spel.</p>
+<p id="islands">Skerryvolt har fått en egen värld med egna figurer och banor. Hjälp roboten K-7 att tända fyrarna i skärgården. Håll ner Tab mitt i ett hopp så ser du samma hopp från sidan.</p>
+<footer><strong>Olle · AIOlle</strong><button id="continue" autofocus>Till spelet →</button></footer>
+</div>
+</dialog>
+<canvas id="canvas" tabindex="0" aria-label="Skerryvolt in first person. Use WASD to move, space to jump and the mouse to look around."></canvas>
+<section id="screen">
+<img id="word" src="title.png" alt="Skerryvolt">
+<div id="world">RUN THE ISLANDS &nbsp; • &nbsp; LIGHT THE COAST</div>
+<div id="track" role="progressbar" aria-label="Game download" aria-valuemin="0" aria-valuemax="100">
+<div id="fill"><img id="pilot" src="index.png" alt=""></div>
+</div>
+<div id="message" aria-live="polite">Loading Skerryvolt…</div>
+<button id="retry" hidden>Try again</button>
+<div id="tip"><b>WASD</b> Move &nbsp; · &nbsp; <b>Mouse</b> Look &nbsp; · &nbsp; <b>Space</b> Jump &nbsp; · &nbsp; <b>Shift</b> Sprint</div>
+</section>
+<div id="rotate"><img src="index.png" alt=""><h1>Turn your screen to play</h1><p>Skerryvolt runs in landscape.</p></div>
+<noscript>Turn on JavaScript to play.</noscript>
+<script src="index.js"></script>
+<script>
+'use strict';
+const config=/*ENGINE_CONFIG*/;
+const ui=document.getElementById('screen'), message=document.getElementById('message'), fill=document.getElementById('fill'), track=document.getElementById('track'), retry=document.getElementById('retry');
+const touch=matchMedia('(pointer:coarse)').matches;
+const intro=document.getElementById('intro'), next=document.getElementById('continue');
+const sv=Object.fromEntries(['heading','purpose','islands','continue','lang'].map(id=>[id,document.getElementById(id).textContent]));
+const en={heading:'Why did I build this game?',purpose:'I wanted to see how far I could get with Astra and show what it can do. I never wanted to encourage anyone to copy other people’s games.',islands:'Skerryvolt has its own world, characters and levels. Help K-7, a little robot, light the island beacons. Hold Tab in midair to see the same jump from the side.',continue:'Go to game →',lang:'Svenska'};
+if(touch){
+  sv.islands='Skerryvolt har fått en egen värld med egna figurer och banor. Hjälp roboten K-7 att tända fyrarna i skärgården. Ta gärna en omväg ut på småöarna och leta efter prismor.';
+  en.islands='Skerryvolt has its own world, characters and levels. Help K-7, a little robot, light the beacons. Try exploring the smaller islands to find hidden prisms.';
+}
+function language(code){
+  intro.lang=code;
+  document.getElementById('lang').lang=code==='sv'?'en':'sv';
+  for(const [id,value] of Object.entries(code==='sv'?sv:en))document.getElementById(id).textContent=value;
+}
+language('sv');
+document.getElementById('lang').onclick=()=>language(intro.lang==='sv'?'en':'sv');
+intro.showModal();
+next.onclick=()=>intro.close();
+intro.onclose=()=>document.getElementById('canvas').focus({preventScroll:true});
+if(touch)document.getElementById('tip').innerHTML='<b>Left thumb</b> Move &nbsp; · &nbsp; <b>Right thumb</b> Look and jump';
+let failed=false, ready=false;
+function failure(e){
+  if(ready||failed)return;
+  failed=true;
+  console.error(e);
+  message.textContent=String(e?.message||e);
+  retry.hidden=false;
+  retry.onclick=()=>location.reload();
+}
+window.worldReady=()=>{
+  if(ready||failed)return;
+  ready=true;
+  fill.style.width='100%';
+  track.setAttribute('aria-valuenow','100');
+  message.textContent='Ready!';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    ui.style.opacity='0';
+    ui.style.pointerEvents='none';
+    setTimeout(()=>ui.remove(),340);
+    if(!intro.open)document.getElementById('canvas').focus({preventScroll:true});
+  }));
+};
+const missing=Engine.getMissingFeatures({threads:false});
+if(missing.length)failure('This browser needs '+missing.join(' and ')+'. Try a browser with WebGL 2 enabled.');
+else {
+  let prev=0;
+  const engine=new Engine(config);
+  engine.startGame({onProgress(current,total){
+    if(failed||ready||!total)return;
+    const value=Math.min(100,Math.max(prev,Math.round(100*current/total)));
+    prev=value;
+    track.setAttribute('aria-valuenow',String(value));
+    fill.style.width=Math.max(2,value*.9)+'%';
+    message.textContent=value<100?'Loading Skerryvolt  ·  '+value+'%':'Getting the levels ready…';
+  }}).then(()=>{
+    if(ready||failed)return;
+    fill.style.width='96%';
+    message.textContent='Warming up the graphics…';
+  }).catch(failure);
+}
+</script>
+</body>
+</html>

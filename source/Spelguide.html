@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerryvolt · Spelguide</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--foam:#f9f7e8;--mint:#61f2d2;--navy:#0a1a2b;--gold:#ffbf47}
+body{margin:0;color:var(--foam);background:var(--navy);font:17px/1.55 system-ui,sans-serif}
+main{width:min(1070px,91vw);margin:32px auto 80px}
+header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #264259;padding-bottom:18px}
+header img{width:53px;height:53px}header b{font-size:23px;letter-spacing:-.7px}header span{margin-left:auto;font-size:14px;color:var(--mint);letter-spacing:2px;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(35px,5vw,63px);letter-spacing:-.05em;line-height:1.04;margin:44px 0 16px}
+h2{font-size:27px;line-height:1.12;letter-spacing:-.03em}
+p{color:#c3d6e5;max-width:71ch;margin:12px 0 22px}
+figure{margin:32px 0}
+#frame{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#081729;border-radius:16px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 10px}
+button,kbd{font:inherit;font-weight:650;border:1px solid #39556a;border-radius:9px;color:inherit;background:#152c40;padding:7px 16px}
+button{cursor:pointer;font-size:15px}button:hover,button:focus-visible{outline:2px solid var(--mint)}
+button[aria-pressed=true]{color:var(--navy);background:var(--mint)}
+kbd{padding:1px 5px;font-size:.91em;white-space:nowrap}figcaption{color:#a7becf;min-height:1.8em;font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1.12fr;gap:52px;margin:12px 0 32px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:11px 16px}dd{color:#c3d6e5;margin:0}
+details{border-top:1px solid #2c465c;padding:15px 0}summary{font-weight:750;cursor:pointer}
+summary span{color:var(--gold);margin-right:14px}strong{color:var(--foam)}
+footer{border-top:1px solid #2a4359;color:#91acbe;font-size:14px;padding-top:16px}
+@media(max-width:750px){.split{display:block}header span{font-size:11px}body{font-size:16px}button{padding:7px 9px}h2{margin-top:30px}}
+</style>
+</head>
+<body><main>
+<header><img alt="" src="../preview/k7.png"><b>SKERRYVOLT</b><span>Spelguide</span></header>
+<h1>Tänd fyrarna längs kusten.</h1>
+<p>Ta sats från bryggan med K-7. Håll inne <kbd>Tab</kbd> mitt i hoppet och se världen från sidan. Släpp när du landar så är du tillbaka bakom robotens visir. Musiken följer med i samma takt.</p>
+<figure>
+<img id="frame" src="../preview/start.png" alt="K-7 vid starten i Relay Bay">
+<nav aria-label="Välj spelbild"></nav><figcaption aria-live="polite">Välj Play för att börja vid kusten eller Levels för att öva på en bana.</figcaption>
+</figure>
+<section class="split">
+<div><h2>Styr K-7</h2>
+<dl>
+<dt><kbd>WASD</kbd> + mus</dt><dd>Förflytta dig och se dig om.</dd>
+<dt><kbd>Mellanslag</kbd></dt><dd>Hoppa. Håll inne för högre hopp eller simma uppåt.</dd>
+<dt><kbd>Skift</kbd></dt><dd>Spring.</dd>
+<dt><kbd>E</kbd> eller <kbd>Ctrl</kbd></dt><dd>Ducka eller gå ned i en aktiv docka.</dd>
+<dt><kbd>F</kbd> eller vänsterklick</dt><dd>Skicka en puls när du har fått en Pulse Cell.</dd>
+<dt><kbd>R</kbd> eller högerklick</dt><dd>Vänd dig mot målet.</dd>
+<dt><kbd>Tab</kbd></dt><dd>Håll inne för sidovy.</dd>
+<dt><kbd>P</kbd> eller <kbd>Esc</kbd></dt><dd>Pausa.</dd>
+</dl>
+<p>På pekskärm styr du med vänster tumme och tittar med höger. Dra vänsterreglaget hela vägen ut för att springa. Håll <strong>8-BIT</strong> för sidovy. På handkontroll gör <strong>LB</strong> samma sak.</p></div>
+<div><h2>Hitta alla 16 prismor</h2>
+<p>Varje prisma ger 2 000 poäng och 30 sekunder. Ta alla fyra på en bana under samma runda för ett extra liv.</p>
+<details open><summary><span>S1</span>Relay Bay</summary><p>Följ de gula gnistorna till vänster över första bron. Varje ö har ett prisma och en andra bro tillbaka. Vill du kapa tid kan du hoppa upp på den höga dockan efter den andra ön och trycka <kbd>E</kbd> för att komma till valvet.</p></details>
+<details><summary><span>S2</span>Crystal Works</summary><p>Åk med hissen till gångarna i taket. På den övre avsatsen går vänster docka till Ember Keep, mitten till Cloud Orchard och höger till grottan. Simma ett varv till för att hitta pärlan.</p></details>
+<details><summary><span>S3</span>Cloud Orchard</summary><p>Följ grenarna ut åt sidorna efter prismorna. Samla alla 23 gnistor för ytterligare ett liv. Vänta in de rörliga plattformarna innan du tar sats.</p></details>
+<details><summary><span>S4</span>Ember Keep</summary><p>Ta dig förbi väktaren till strömplattan på andra sidan bron. När du aktiverar plattan väcks elnätet. Har du Pulse Cell kan du även besegra väktaren med fem träffar.</p></details></div>
+</section>
+<footer>Välj Next för att ta med poäng, liv, gnistor och förmåga till nästa bana. Med 8-bit replay kan du se din runda igen.</footer>
+</main>
+<script>
+const shots=[
+['Start','start','Välj Play för att börja vid kusten eller Levels för att öva på en bana.'],
+['Förstaperson','run','Hoppa mot en energikapsel underifrån. När kärnan blixtrar till släpps bonusen ut. En mörk kapsel är tom.'],
+['Sidovy','retro','Samma runda från sidan. Prova att växla vy precis innan du landar.'],
+['Banval','levels','Följ hur många prismor du har hittat på varje bana.'],
+['Gruvan','mine','Leta efter en lysande ring ovanför en docka.'],
+['Trädkronorna','orchard','Ta sats över molnen och leta efter de yttre grenarna.'],
+['Kraftverket','grid','Se hur rotorerna rör sig och välj ett bra ögonblick att springa förbi.'],
+['Pekskärm','touch','Spela i liggande läge och håll inne 8-BIT för sidovy.']
+]
+const nav=document.querySelector('nav'), frame=document.getElementById('frame')
+for(const [title,key,caption] of shots){
+ const button=document.createElement('button')
+ button.textContent=title
+ button.setAttribute('aria-pressed',String(key==='start'))
+ button.onclick=()=>{
+  frame.src='../preview/'+key+'.png'
+  frame.alt=title+' i Skerryvolt'
+  document.querySelector('figcaption').textContent=caption
+  for(const entry of nav.children)entry.setAttribute('aria-pressed',String(entry===button))
+ }
+ nav.append(button)
+}
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+game/.godot/
+game/override.cfg
+__pycache__/
+*.pyc
+work/
+windows/
+web/
+Kartlaggning.md
+.vercel/
+*.blend1
